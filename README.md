@@ -50,3 +50,35 @@ Windows: 从 https://github.com/UB-Mannheim/tesseract/wiki 下载安装
 ### 3. 启动程序
 
 python main.py
+
+
+## 打包为可执行文件
+
+### 快速打包（Windows）
+
+1. 安装依赖：`pip install -r requirements.txt`
+2. 进入build目录：`cd build`
+3. 运行打包脚本：`build.bat`
+4. 在 `dist/` 目录找到 `IntelligentValidationSystem.exe`
+
+### 手动打包
+
+```bash
+# 安装打包工具
+pip install pyinstaller
+
+# 单文件EXE
+pyinstaller --onefile --windowed --name IntelligentValidationSystem main.py
+
+# 文件夹模式（推荐）
+pyinstaller --onedir --windowed --name IntelligentValidationSystem main.py
+```
+
+### Linux/Mac打包
+
+```bash
+cd build
+./build.sh
+```
+
+详细打包说明请查看 [BUILD.md](BUILD.md)
