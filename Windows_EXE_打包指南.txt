@@ -1,0 +1,84 @@
+Intelligent Validation System - Windows EXE Build Guide
+
+=== Quick Start (Recommended) ===
+
+Method 1: One-Click Build (Easiest)
+1. Copy entire project folder to Windows computer
+2. Double-click: build_windows.bat
+3. Wait for completion (10-30 minutes)
+4. Find EXE in: dist/IntelligentValidationSystem.exe
+
+Method 2: Using build/build.bat
+1. Go to build folder
+2. Double-click: build.bat
+3. Wait for completion
+4. Find EXE in: build/dist/IntelligentValidationSystem.exe
+
+=== Manual Build Steps ===
+
+Step 1: Install Python
+- Download from: https://www.python.org/downloads/
+- Install Python 3.8+
+- Check "Add Python to PATH" during installation
+- Verify: python --version
+
+Step 2: Install Dependencies
+pip install PyQt5 pytesseract Pillow pandas numpy opencv-python-headless python-docx openpyxl PyPDF2 python-dateutil PyInstaller
+
+Step 3: Build EXE
+
+Option A - Single File (smaller, slower start):
+cd project_root
+pyinstaller --onefile --windowed --name IntelligentValidationSystem main.py
+
+Option B - Folder Mode (larger, faster start):
+cd project_root
+pyinstaller --onedir --windowed --name IntelligentValidationSystem main.py
+
+Option C - Using spec file (recommended):
+cd build
+pyinstaller intel_validation.spec
+
+=== Important Notes ===
+
+1. Tesseract OCR Required for Full Functionality
+   - Download: https://github.com/UB-Mannheim/tesseract/wiki
+   - Install to: C:/Program Files/Tesseract-OCR/
+   - Or edit config.ini to set correct path
+
+2. Chinese Language Pack Required
+   - Download chi_sim language pack
+   - Place in tessdata folder
+
+3. File Size Expectations
+   - Single file: 80-150 MB
+   - Folder mode: 150-300 MB
+
+=== Troubleshooting ===
+
+Q: EXE won't run
+A: Use --console mode to see errors
+
+Q: OCR not working
+A: Install Tesseract and configure path in config.ini
+
+Q: File too large
+A: Use onedir mode or exclude unnecessary modules
+
+=== Testing ===
+1. Open dist folder
+2. Double-click IntelligentValidationSystem.exe
+3. Verify all functions work correctly
+
+=== Distribution ===
+
+Package Contents:
+- IntelligentValidationSystem.exe
+- README.md
+- config/ folder
+- INSTALL.txt (user guide)
+
+For detailed information, see BUILD.md in the project folder.
+
+Version: 1.0
+Date: 2024-01-22
