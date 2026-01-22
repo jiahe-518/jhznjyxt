@@ -1,0 +1,27 @@
+Intelligent Validation System - Email Sending Guide
+
+File Info:
+- Archive: IntelligentValidationSystem.tar.gz
+- Size: 11KB
+- Location: /workspace/
+- Recipient: 2597582009@qq.com
+
+How to Send:
+1. Login to your email
+2. Create new email
+3. To: 2597582009@qq.com
+4. Subject: Intelligent Validation System
+5. Attach the tar.gz file
+6. Send email
+
+Package Contents:
+- Source code (OCR, Analysis, GUI)
+- Build scripts (Windows/Linux/Mac)
+- Documentation (README, BUILD)
+- Test scripts
+
+Usage:
+1. Extract archive
+2. pip install -r requirements.txt
+3. python main.py
+4. See BUILD.md for EXE creation
